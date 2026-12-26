@@ -13,12 +13,12 @@ const getProductById = async (id) => {
 const getProductWithReviews = async (id) => {
   const product = await query("SELECT * FROM public.product WHERE id = $1", [id]);
   const reviews = await query(
-    `SELECT r.id, r.rating, r.review_text, r.updated_at,
+    `SELECT r.id, r.member_id, r.rating, r.review_text, r.created_at, r.updated_at,
             m.username AS member_username
      FROM public.review r
      JOIN public.member m ON r.member_id = m.id
      WHERE r.product_id = $1
-     ORDER BY r.updated_at DESC`,
+     ORDER BY COALESCE(r.updated_at, r.created_at) DESC`,
     [id]
   );
   return { product: product.rows[0], reviews: reviews.rows };

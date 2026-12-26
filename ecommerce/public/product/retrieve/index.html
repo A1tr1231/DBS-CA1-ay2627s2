@@ -81,6 +81,25 @@
 
   </main>
 
+  <!-- Product detail panel: reviews and their comment threads -->
+  <div class="modal-overlay hidden" id="productModal" onclick="if (event.target === this) closeProduct()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" onclick="closeProduct()" aria-label="Close">&times;</button>
+      <div class="modal-header">
+        <div class="modal-icon">🍶</div>
+        <div>
+          <span class="product-type-badge static" id="modalType"></span>
+          <h2 id="modalTitle"></h2>
+          <div class="modal-sub" id="modalSub"></div>
+        </div>
+      </div>
+      <p class="modal-description" id="modalDescription"></p>
+      <div class="modal-summary" id="modalSummary"></div>
+      <div id="modalMessage" class="message hidden"></div>
+      <div id="modalReviews"></div>
+    </div>
+  </div>
+
   <footer class="footer">
     <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
   </footer>
