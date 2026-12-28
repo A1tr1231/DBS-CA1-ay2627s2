@@ -153,6 +153,8 @@
             <select id="sortBy" class="filter-input">
               <option value="order_date">Order Date (Latest First)</option>
               <option value="total_amount">Total Amount (Highest First)</option>
+              <option value="order_count">Number of Orders (Most First)</option>
+              <option value="quantity">Quantity Sold (Most First)</option>
               <option value="customer_name">Customer Name (A–Z)</option>
               <option value="status">Status</option>
             </select>
@@ -179,6 +181,44 @@
             </select>
           </div>
 
+          <!-- Age Group -->
+          <div class="filter-group">
+            <label class="filter-label">Age Group</label>
+            <select id="ageGroupFilter" class="filter-input">
+              <option value="">All Ages</option>
+              <option value="Under 18">Under 18</option>
+              <option value="18-24">18–24</option>
+              <option value="25-34">25–34</option>
+              <option value="35-44">35–44</option>
+              <option value="45-54">45–54</option>
+              <option value="55 and above">55 and above</option>
+            </select>
+          </div>
+
+          <!-- Group By: the level of summary returned by get_sale_order_summary -->
+          <div class="filter-group">
+            <label class="filter-label">Group By</label>
+            <select id="groupBy" class="filter-input">
+              <option value="order_item">Order Items (no grouping)</option>
+              <option value="product">Product (top sellers)</option>
+              <option value="member">Customer (spending per member)</option>
+              <option value="age_group">Age Group</option>
+              <option value="category">Product Category</option>
+              <option value="month">Month</option>
+            </select>
+          </div>
+
+          <!-- Top N -->
+          <div class="filter-group">
+            <label class="filter-label">Show</label>
+            <select id="limitFilter" class="filter-input">
+              <option value="">All Rows</option>
+              <option value="5">Top 5</option>
+              <option value="10">Top 10</option>
+              <option value="20">Top 20</option>
+            </select>
+          </div>
+
         </div>
 
         <!-- Search Button -->
@@ -201,7 +241,7 @@
 
         <div class="table-wrapper">
           <table class="data-table" id="summaryTable">
-            <thead>
+            <thead id="summaryTableHead">
               <tr>
                 <th>Order ID</th>
                 <th>Order Date</th>
