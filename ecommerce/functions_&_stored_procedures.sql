@@ -2,14 +2,15 @@
 -- PostgreSQL database dump
 --
 
-\restrict 5eBLyYoeoX9Zfb2fo4QhxFqvYKA4jhVlqtHJvogEUf4gs71FjuDEHtCpFe2v9ST
+\restrict oTLVJwgqKvbfZ3PyYH3UsUdedrCzkSeyzEqJcae7ZHgFDL2SGZ7X9LWACni5eoJ
 
--- Dumped from database version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
--- Dumped by pg_dump version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+-- Dumped from database version 18.6
+-- Dumped by pg_dump version 18.6
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -1055,5 +1056,5 @@ ALTER TABLE ONLY public.sale_order
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 5eBLyYoeoX9Zfb2fo4QhxFqvYKA4jhVlqtHJvogEUf4gs71FjuDEHtCpFe2v9ST
+\unrestrict oTLVJwgqKvbfZ3PyYH3UsUdedrCzkSeyzEqJcae7ZHgFDL2SGZ7X9LWACni5eoJ
 

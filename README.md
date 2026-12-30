@@ -45,6 +45,10 @@ files **in this order**:
 (a schema-only export of the final database: all 7 tables plus every function and procedure), then
 **`ecommerce/SeedData.sql`** for the sample data. This gives the same result as steps 1–7.
 
+> The export was made with PostgreSQL 18's `pg_dump` (pgAdmin Backup, Plain, "Only schemas"), so it starts with a
+> `\restrict` line. Load it with `psql -U postgres -d ecommerce -f "functions_&_stored_procedures.sql"`;
+> pgAdmin's Query Tool cannot run that line.
+
 ### 2. Configure the environment
 
 Edit **`ecommerce/.env`** with your own PostgreSQL details:
