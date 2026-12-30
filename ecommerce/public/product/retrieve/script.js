@@ -70,7 +70,9 @@ function renderProductDetail(product, reviews, comments) {
   document.getElementById("modalTitle").textContent = product.name;
   document.getElementById("modalType").textContent = product.productType || "Bottle";
   document.getElementById("modalSub").textContent =
-    `S$${parseFloat(product.unitPrice).toFixed(2)} · Made in ${product.country || "N/A"}`;
+    `S$${parseFloat(product.unitPrice).toFixed(2)} · Made in ${product.country || "N/A"}` +
+    (product.manufacturedOn ? ` · Manufactured on ${formatDate(product.manufacturedOn)}` : "") +
+    ` · ${product.stockQuantity} in stock`;
   document.getElementById("modalDescription").textContent = product.description || "";
 
   const avg = reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : 0;
@@ -92,12 +94,13 @@ function renderProductDetail(product, reviews, comments) {
     return;
   }
 
-  container.innerHTML = reviews.map((r) => renderReview(r, byReview[r.id] || [])).join("");
+  container.innerHTML =
+    `<h3 class="reviews-heading">Reviews For This Product</h3>` +
+    reviews.map((r) => renderReview(r, byReview[r.id] || [])).join("");
 }
 
 function renderReview(review, comments) {
   const isMine = review.memberId === myMemberId;
-  const edited = review.updatedAt ? ` · edited ${formatDate(review.updatedAt)}` : "";
   const count = comments.filter((c) => !c.isDeleted).length;
 
   // The review author cannot post top-level comments on their own review
@@ -111,11 +114,11 @@ function renderReview(review, comments) {
   return `
     <div class="review-block">
       <div class="review-head">
-        <span class="review-author">${escapeHtml(review.memberUsername)}${isMine ? ' <span class="you-badge">You</span>' : ""}</span>
+        <span class="review-author">Member Username: ${escapeHtml(review.memberUsername)}${isMine ? ' <span class="you-badge">You</span>' : ""}</span>
         ${starsHtml(review.rating)}
       </div>
-      <div class="review-date">${formatDate(review.createdAt)}${edited}</div>
-      <div class="review-content">${escapeHtml(review.reviewText)}</div>
+      <div class="review-date">Last Updated: ${formatDate(review.updatedAt || review.createdAt)}</div>
+      <div class="review-content"><strong>Review Text:</strong> ${escapeHtml(review.reviewText)}</div>
 
       <div class="comments">
         <div class="comments-title">💬 ${count} comment${count === 1 ? "" : "s"}</div>

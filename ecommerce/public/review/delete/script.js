@@ -14,11 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
     return showMessage("No review selected. Choose one from My Reviews first.");
   }
 
-  document.getElementById("productName").textContent = review.productName;
+  document.getElementById("productName").textContent = `Review ID: ${review.reviewId} · ${review.productName}`;
   document.getElementById("productType").textContent = review.productType || "";
   document.getElementById("ratingStars").innerHTML = starsHtml(review.rating);
   document.getElementById("reviewText").textContent = review.reviewText;
-  document.getElementById("reviewMeta").textContent = `Posted ${formatDate(review.createdAt)}`;
+  document.getElementById("reviewMeta").textContent = `Last Updated: ${formatDate(review.updatedAt || review.createdAt)}`;
 
   const n = review.commentCount;
   document.getElementById("warning").textContent =

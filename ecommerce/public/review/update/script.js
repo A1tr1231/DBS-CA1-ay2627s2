@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return showMessage("No review selected. Choose one from My Reviews first.");
   }
 
-  document.getElementById("productName").textContent = review.productName;
+  document.getElementById("productName").textContent = `Review ID: ${review.reviewId} · ${review.productName}`;
   document.getElementById("productType").textContent = review.productType || "";
   document.getElementById("reviewText").value = review.reviewText;
 

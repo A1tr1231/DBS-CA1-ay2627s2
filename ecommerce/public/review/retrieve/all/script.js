@@ -44,18 +44,19 @@ function renderReviews() {
 
   list.innerHTML = myReviews
     .map((r, i) => {
-      const edited = r.updatedAt ? ` · Edited ${formatDate(r.updatedAt)}` : "";
       const comments = `${r.commentCount} comment${r.commentCount === 1 ? "" : "s"}`;
       return `
         <div class="card review-card">
           <div class="review-thumb">🍶</div>
           <div class="review-body">
-            <div class="review-product">${escapeHtml(r.productName)}</div>
+            <div class="review-type">Review ID: ${r.reviewId}</div>
+            <div class="review-product"><strong>Product Name:</strong> ${escapeHtml(r.productName)}</div>
             <div class="review-type">${escapeHtml(r.productType || "")}</div>
-            <div style="margin-top:6px">${starsHtml(r.rating)}</div>
-            <div class="review-text">${escapeHtml(r.reviewText)}</div>
+            <div style="margin-top:6px"><strong>Rating:</strong> ${starsHtml(r.rating)}</div>
+            <div class="review-text"><strong>Review Text:</strong> ${escapeHtml(r.reviewText)}</div>
             <div class="review-meta">
-              <span>Posted ${formatDate(r.createdAt)}${edited}</span>
+              <span><strong>Last Updated:</strong> ${formatDate(r.updatedAt || r.createdAt)}</span>
+              <span>Posted ${formatDate(r.createdAt)}</span>
               <span>💬 ${comments}</span>
             </div>
             <div class="btn-row">
